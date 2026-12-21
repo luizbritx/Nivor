@@ -193,7 +193,7 @@ let painel='';
 const livro=()=>g.lv||(g.lv={t:'48 leis do poder',p:0,tot:300});
 const hojeSem=()=>new Date().getDay(),DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 let sel=new Date().getDay();
-function plano(){if(!g.plano){g.plano={1:{nome:g.tr?.nome||'Peito e tríceps',h:g.tr?.h||'19:30',ex:g.ex||[{n:'Supino reto',s:'4 x 10'},{n:'Crucifixo',s:'3 x 12'},{n:'Tríceps na polia',s:'3 x 12'}]}}}return g.plano}
+function plano(){if(!g.plano){g.plano={1:{nome:g.tr?.nome||'',h:g.tr?.h||'19:30',ex:g.ex||[]}}}return g.plano}
 const treino=(d=hojeSem())=>plano()[d]||(plano()[d]={nome:'Descanso',h:'19:30',ex:[]});
 const abrir=x=>{painel=painel==x?'':x;render()};
 const registrar=(k,v)=>{const h=g.dias[dia(0)]||(g.dias[dia(0)]={});v?h[k]=v:delete h[k]};
